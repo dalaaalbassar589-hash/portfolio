@@ -1,0 +1,336 @@
+@import url("https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&family=El+Messiri:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap");
+@import "tailwindcss";
+
+
+:root {
+  /* Rosé Cyber Luxe — Light Mode */
+  --bg-main: #fdf8fa;
+  --bg-secondary: #f8eff3;
+  --bg-card: #ffffff;
+  --text-main: #2b1d24;
+  --text-muted: #765c68;
+  --border-color: rgba(186, 122, 148, 0.22);
+  --accent-rose: #c25b82;
+  --accent-rose-soft: rgba(194, 91, 130, 0.1);
+
+  --font-sans: "Alexandria", "Outfit", system-ui, sans-serif;
+  --font-display: "El Messiri", "Playfair Display", Georgia, serif;
+}
+
+[data-theme="dark"] {
+  /* Rosé Cyber Luxe — Dark Mode */
+  --bg-main: #120b0f;
+  --bg-secondary: #1b1116;
+  --bg-card: #21151b;
+  --text-main: #f6eaef;
+  --text-muted: #b89aa8;
+  --border-color: rgba(232, 162, 189, 0.18);
+  --accent-rose: #e88db0;
+  --accent-rose-soft: rgba(232, 141, 176, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1.5rem;
+}
+
+/* إحساس الطفو والعمق ثلاثي الأبعاد للكروت */
+.card-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55) inset,
+    0 10px 24px -14px rgba(43, 29, 36, 0.22),
+    0 24px 48px -28px rgba(194, 91, 130, 0.28);
+}
+
+.card-3d:hover {
+  transform: perspective(1100px) translateY(-7px) rotateX(2.2deg) rotateY(-1.8deg);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 20px 34px -16px rgba(43, 29, 36, 0.28),
+    0 36px 68px -24px rgba(194, 91, 130, 0.42);
+}
+
+[data-theme="dark"] .card-3d {
+  box-shadow:
+    0 1px 0 rgba(255, 225, 238, 0.09) inset,
+    0 14px 30px -14px rgba(0, 0, 0, 0.65),
+    0 26px 56px -28px rgba(232, 141, 176, 0.22);
+}
+
+[data-theme="dark"] .card-3d:hover {
+  transform: perspective(1100px) translateY(-7px) rotateX(2.2deg) rotateY(1.8deg);
+  box-shadow:
+    0 1px 0 rgba(255, 225, 238, 0.16) inset,
+    0 24px 44px -14px rgba(0, 0, 0, 0.8),
+    0 38px 72px -22px rgba(232, 141, 176, 0.34);
+}
+
+.card-3d-lift {
+  transform: translateZ(18px);
+}
+/* مسافة أمان عند القفز للروابط الداخلية لتفادي تغطية الـ Navbar */
+section[id],
+[id="hero"],
+[id="about"],
+[id="skills"],
+[id="services"],
+[id="process"],
+[id="projects"],
+[id="journey"],
+[id="contact"] {
+  scroll-margin-top: 6.5rem;
+}
+
+/* شريط تنقل زجاجي ناعم */
+.glass-nav {
+  background: color-mix(in srgb, var(--bg-main) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .glass-nav {
+  background: color-mix(in srgb, var(--bg-main) 68%, transparent);
+}
+
+/* وهج محيطي ودمج ناعم لصورة الهيرو */
+.hero-avatar-aura {
+  position: relative;
+}
+
+.hero-avatar-aura::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent-rose) 38%, transparent) 0%,
+    color-mix(in srgb, var(--accent-rose) 14%, transparent) 48%,
+    transparent 74%
+  );
+  filter: blur(26px);
+  z-index: -1;
+  pointer-events: none;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+.hero-avatar-aura:hover::before {
+  transform: scale(1.08);
+}
+
+.hero-avatar-fade {
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 78% at 50% 48%,
+    #000 58%,
+    rgba(0, 0, 0, 0.72) 78%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 78% 78% at 50% 48%,
+    #000 58%,
+    rgba(0, 0, 0, 0.72) 78%,
+    transparent 100%
+  );
+}
+@keyframes ambientDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(36px, -28px, 0) scale(1.08);
+  }
+}
+
+@keyframes ambientDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-42px, 24px, 0) scale(1.06);
+  }
+}
+
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.22;
+  will-change: transform;
+}
+
+.ambient-orb--rose {
+  width: 420px;
+  height: 420px;
+  top: -110px;
+  inset-inline-start: -90px;
+  background: var(--accent-rose);
+  animation: ambientDriftA 22s ease-in-out infinite;
+}
+
+.ambient-orb--soft {
+  width: 380px;
+  height: 380px;
+  bottom: -130px;
+  inset-inline-end: -90px;
+  background: var(--accent-rose);
+  opacity: 0.14;
+  animation: ambientDriftB 26s ease-in-out infinite;
+}
+
+.ambient-dots {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse at 50% 35%, #000 20%, transparent 78%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb {
+    animation: none;
+  }
+}
+.skills-3d-grid {
+  perspective: 1100px;
+}
+
+.skill-3d-card {
+  transform-style: preserve-3d;
+  transform:
+    perspective(1100px)
+    rotateX(var(--rx, 2deg))
+    rotateY(var(--ry, 0deg))
+    translateZ(var(--tz, 0px));
+  box-shadow:
+    0 18px 36px -22px rgba(0, 0, 0, 0.45),
+    0 6px 14px -10px color-mix(in srgb, var(--accent-rose) 28%, transparent),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.3s ease;
+  will-change: transform;
+}
+
+.skill-3d-card[data-hovering="true"] {
+  transition:
+    transform 0.08s linear,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  border-color: color-mix(in srgb, var(--accent-rose) 60%, var(--border-color));
+  box-shadow:
+    0 28px 55px -24px rgba(0, 0, 0, 0.55),
+    0 12px 26px -12px color-mix(in srgb, var(--accent-rose) 38%, transparent),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .skill-3d-card {
+    transform: none;
+    box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.35);
+  }
+}
+@keyframes serviceStageEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.service-stage-enter {
+  animation: serviceStageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.service-tab-btn {
+  transform-style: preserve-3d;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background 0.28s ease;
+}
+
+.service-tab-btn:hover {
+  transform: perspective(900px) translate3d(6px, -2px, 8px) rotateY(-2deg);
+  box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--accent-rose) 45%, transparent);
+}
+
+.service-cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-cta-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.service-cta-shimmer:hover::after {
+  animation: shimmerSweep 0.75s ease forwards;
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .service-stage-enter,
+  .service-tab-btn:hover,
+  .service-cta-shimmer:hover::after {
+    animation: none;
+    transform: none;
+  }
+}
